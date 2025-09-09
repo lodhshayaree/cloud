@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdMe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-left">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Why choose us?</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Our Team</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <img src="images/icon4.png" alt="User Icon">
+                <a href="#">Login</a> | 
+                <a href="#">Signup</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="left-section">
+            <img src="images/edme.jpg" alt="Graduation Cap">
+            <div class="buttons">
+                <!-- Updated: Navigates to schools.html -->
+                <a href="schools.html">
+                    <button class="btn btn-green">
+                        <img src="images/location-pin.png" alt="Location"> SCHOOLS NEAR ME
+                    </button>
+                </a>
+                <button class="btn btn-yellow">
+                    <img src="images/call.png" alt="Call"> TALK TO A COUNSELOR
+                </button>
+                <button class="btn btn-pink">
+                    <img src="images/school.png" alt="School"> REGISTER YOUR SCHOOL
+                </button>
+            </div>
+        </div>
+        
+        <div class="right-section">
+            <img src="images/image1.jpg" alt="Blue Character">
+        </div>
+    </main>
+
+    <footer>
+        <p>The one-stop solution for all your child’s education needs...</p>
+    </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--
+1 S3 instances
+ 
+Click create bucket
+ 
+Give Bucket name
+Scroll down and uncheck (block public access)
+ 
+Scroll down to default encryption
+Check on enable (keep everything as it is)
+then create bucket
+ 
+Click on the bucket created recently
+then click on upload on the corner
+ 
+ 
+Drag your folder
+scroll down and upload
+ 
+Then click on anyone file
+from the object view click the object URL
+ 
+ 
+Go to object page click on permission and scroll down to bucket policy
+Edit bucket policy
+ 
+Copy the ARN of the bucket
+{ 
+"Id": "Policy1", 
+"Version": "2012-10-17", 
+"Statement": [ 
+{ 
+"Sid": "Stmt1", 
+"Action": ["s3:GetObject"], 
+"Effect": "Allow", 
+"Resource":"replace-this-string-from-your-bucket-arn/*", 
+"Principal": "*" 
+} 
+] 
+}
+Copy this code on editor and then click save
+
+At first it will be private so when we click on the object url it will not open the web page 
+then after page editor code save we can make it public when we again click on that web page will show
+
+-------------------------------------------------------------------------------------------------------------------------------
+
+
+EC2
+
+2 Static website on EC2
+
+Go to EC2
+Click on instances
+click on launch instance
+give name
+select ubuntu
+ 
+
+For keypair 
+create new keypair
+Name it 
+Then .pem
+create
+Scroll down on network setting click on Allow HTTP traffic
+then click on launch instances
+Then after successful creation
+click on the id showing in the green bar
+ 
+Click on connect 
+Keep as it is then again click on connect
+
+on the black dashboard give command
+sudo apt update
+sudo apt install python3 -y
+echo “print(‘Hello World’)” > app.py
+python3 app.py
+
+--------------------------------------------------------------------------------------------------------------------------
+
+3  EC2 Setup and MySQL Database Management, including Database with Triggers and Stored Procedures
+
+Create instances same as before without key pair
+only the commands are different
+
+sudo apt update
+sudo apt install mysql-server
+sudo systemctl status mysql
+sudo mysql
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'place-your-password-here';
+FLUSH PRIVILEGES
+CREATE DATABASE mysql_aws;
+USE mysql_aws;
+CREATE TABLE table1 (id INT, name VARCHAR(45));
+INSERT INTO table1 VALUES(1, ‘SCOPE'), (2, ‘SCORE'), (3, ‘SENSE'), (4, ‘SMEC’);
+SELECT * FROM table1;
+
+-----------------------------------------------------------------------------------------------
+
+4 Elastic Beanstalk
+
+Create Application
+On configure environment dashboard give Application name
+ 
+Choose platform – python with exact version of your system
+Then click on upload your code
+set version 
+Local file- choose file
+Then Next
+Then configure service access
+ 
+Create role for service and EC2 instance (if not available)
+Click on next-next-next- create role
+then return to og page and refresh for selecting roles
+ 
+Then click next – skip to review – create
+
+------------------------------------------------------------------------------------------------------
+5 lambda function
+
+S3 Lambda
+Select S3- create Bucket- give bucket name
+in permission - scroll Object ownership – keep default
+ 
+ 
+Keep everything as it is then create bucket
+ 
+Then click on your bucket – object
+keep it as it is
+open aws on another tab – select lambda
+ 
+Go to Function/ create a function
+ 
+Name the function
+Runtime – python 3.13
+Scroll down – change default execution role
+create new role from AWS policy
+give role name
+on policy template- select Amazon s3 object read only permission
+ 
+Create function
+ 
+Scroll down to python editor page
+Copy paste the code
+
+import json
+import urllib.parse
+import boto3
+print('Loading function')
+s3 = boto3.client('s3')
+def lambda_handler(event, context):
+    bucket = event['Records'][0]['s3']['bucket']['name']
+    key = urllib.parse.unquote_plus(event['Records'][0]['s3']['object']['key'],
+    encoding='utf-8')
+    try:
+        response = s3.get_object(Bucket=bucket, Key=key)
+        print("CONTENT TYPE: " + response['ContentType'])
+        return response['ContentType']
+    except Exception as e:
+        print(e)
+        print('Error getting object {} from bucket {}. Make sure they exist and your
+bucket is in the same region as this function.'.format(key, bucket))
+    raise e
+
+then click on deploy
+
+then scroll up – click add triger (on left side)
+search S3
+ 
+
+In the bucket – select your created bucket
+Event type – All object create events
+Scroll down – Tick on check box – Add
+ 
+Go to S3 tab again
+Bucket – properties
+ 
+Scroll down to event notification
+Click on available event
+ 
+Then come back to lambda tab – permission 
+Scroll down – resource based policy statement
+ 
+Click on the ID - no need to do anything just close
+ 
+Again go to S3
+Object – upload – Html file – click upload
+  
+Now back to function – scroll up – click on Id - monitor / view cloudWatch logs
+ 
+/ view cloudWatch logs – scroll down – log streams – click on any ID
+
+----------------------------------------------------------------------------------------------
+
+6 EC2 Auto Scaling 
+EC2 – Left nav panel – Launch Templates
+Create Launch Templates – enter name and version
+	Template version description: Enter Test launch template for an Auto Scaling group 
+	 
+	Auto scalling guidance – select the checkbox
+	launch template  - application – Quick start -- Amazon Linux 
+	 
+	Instance type – t3.micro 
+	create key pair
+	network – advance network – click add network interface-- scroll down – enable
+	then keep everything on default or change ur own way – launch template
+	 
+	scroll down  -- view launch – click on id
+anyone action menu – create auto scalling group
+	give auto scalling group name – scroll down – next
+	on vpc tab – keep as default, 
+	skip to review – scroll down – create auto scalling
+	now go to left panel – dashboard – instances (running) – choose it – see everything is ok
+  ------------------------------------------------------------------------------------------------
+  Migrate EC2 Instance to Another Region 
+Direct migration is not allowed. Use AMI + Snapshots. 
+Step 1: Create an AMI 
+
+ 
+ Go to EC2 > Instances > Select instance > Actions > Image > Create Image 
+Name it and create. 
+Step 2: Copy AMI to Another Region (e.g., Mumbai) 
+
+ 
+ Go to EC2 > AMIs > Select AMI > Actions > Copy AMI 
+Choose destination region and copy. 
+Step 3: Launch Instance in New Region 
+
+ 
+ Switch to new region (top-right corner). 
+Go to AMIs, find the copied AMI, launch a new instance.
+-----------------------------------------------------------------------------------------------
+
+Services
+[1:24 AM, 9/10/2025] Vit Kavya Ajay Bs: Q1) S3 AND EC2
+
+AWS Services Involved
+Amazon S3 → Stores static files.
+
+Amazon EC2 → Hosts files using web server.
+
+IAM → Controls access to S3 buckets.
+
+Security Groups → Allow HTTP/SSH traffic for EC2.
+
+Q2) EC2 MYSQL:
+
+AWS Services Involved
+EC2 → Server hosting MySQL DB.
+
+IAM → Controls access permissions.
+
+Security Groups → Allow MySQL port 3306.
+
+Q3) BeanStalk:
+
+Services Involved
+Elastic Beanstalk → Main deployment platform.
+
+EC2 → Underlying compute instances.
+
+Elastic Load Balancer → Distributes traffic.
+
+Auto Scaling Group → Scales instances.
+
+S3 → Stores application bundles.
+
+Q4) S3 and Lambda Integration:
+
+AWS Services Involved:
+S3 → Stores input files (triggers Lambda).
+
+Lambda → Executes code on events.
+
+IAM → Roles for Lambda to access S3.
+
+Cloud…
+### *Static Website Hosting on S3*
+
+  * *Amazon S3:* Stores your website's static files (HTML, CSS, JavaScript, images). It's a highly scalable and inexpensive object storage service, eliminating the need for a web server.
+  * *Amazon EC2:* Not typically used for static sites, as S3 is more cost-effective. EC2 provides a virtual server where you'd have to manually install and manage a web server like Apache or Nginx to host files.
+
+
+
+  * *IAM (Identity and Access Management):* Controls who can access your S3 bucket. You must set an IAM bucket policy to grant public read access to your website files.
+  * *Security Groups:* A virtual firewall for EC2 instances. They aren't needed for S3 as AWS handles the networking for the managed service. They'd be used to allow inbound HTTP/HTTPS traffic if you were using EC2.
+
+-----
+
+### *Application Deployment with Elastic Beanstalk*
+
+  * *Elastic Beanstalk:* A managed service that automates the deployment of web applications. You upload your code, and Elastic Beanstalk handles the provisioning of all the necessary resources for you.
+  * *EC2:* The underlying virtual servers that Elastic Beanstalk provisions to run your application code. Elastic Beanstalk automatically manages them, so you don't have to.
+
+
+
+  * *Elastic Load Balancer:* Automatically distributes incoming web traffic across multiple EC2 instances. This ensures your application is highly available and can handle fluctuating traffic loads.
+  * *Auto Scaling Group:* Automatically scales the number of EC2 instances up or down based on predefined rules, like CPU usage. This helps maintain performance during traffic spikes and saves costs during low-demand periods.
+  * *S3:* Elastic Beanstalk uses an S3 bucket to temporarily store the application's code bundle. This is part of the automated deployment process and allows for easy versioning and rollback.
+
+-----
+
+### *Serverless Architecture with Lambda*
+
+  * *S3:* Used as a trigger for a serverless function. For example, uploading an image to an S3 bucket can automatically trigger a Lambda function to process it.
+  * *Lambda:* A serverless, event-driven compute service that executes code in response to events. It runs your code without you needing to provision or manage any servers.
+
+
+
+  * *IAM:* Defines the permissions for the Lambda function. It uses a *role* to grant the function specific permissions, such as the ability to read from or write to the S3 bucket.
+  * *CloudWatch:* A monitoring and logging service that collects data from AWS resources. It provides metrics and logs for your Lambda function, helping you troubleshoot and monitor its performance.
+
+-----
+
+### *Scaling a Web Application with EC2*
+
+  * *EC2:* The fundamental compute instances that run your web application. You must manually configure a web server and application on these instances.
+  * *Auto Scaling Group (ASG):* A group of EC2 instances that can automatically scale in or out. It ensures that you have a minimum number of running instances and manages their creation and termination to meet demand.
+
+  * *CloudWatch:* Collects performance metrics like CPU utilization or network traffic from your EC2 instances. This data is used by the ASG to trigger scaling actions.
+  * *Elastic Load Balancer:* Distributes incoming requests evenly among all the EC2 instances in your ASG. This prevents any single instance from becoming a bottleneck and improves application reliability.
+-->
+

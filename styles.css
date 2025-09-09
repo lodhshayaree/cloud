@@ -1,0 +1,147 @@
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f8f8;
+}
+
+/* Navigation Bar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: white;
+}
+
+.nav-left ul {
+    list-style: none;
+    display: flex;
+    padding: 0;
+}
+
+.nav-left ul li {
+    margin: 0 15px;
+}
+
+.nav-left ul li a {
+    text-decoration: none;
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.nav-right img {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+}
+
+.nav-right a {
+    text-decoration: none;
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Main Section */
+main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px;
+}
+
+.left-section {
+    width: 50%;
+    padding-left: 50px;
+}
+
+.left-section h1 {
+    font-size: 50px;
+    font-weight: bold;
+    color: #3b3bff;
+    display: flex;
+    align-items: center;
+}
+
+.left-section h1 img {
+    width: 40px;
+    margin-left: 10px;
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 20px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    border: none;
+    padding: 15px 30px;
+    margin: 10px 0;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    width: 400px;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.btn img {
+    width: 20px;
+    margin-right: 10px;
+}
+
+/* Button Colors */
+.btn-green {
+    background: linear-gradient(to right, #49c4a1, #d5e15a);
+    color: black;
+}
+
+.btn-yellow {
+    background: linear-gradient(to right, #f6d365, #fda085);
+    color: black;
+}
+
+.btn-pink {
+    background: linear-gradient(to right, #f83691, #ff9a9e);
+    color: black;
+}
+
+/* Right Section */
+.right-section {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.right-section img {
+    width: 600px;
+    margin: 0 20px;
+}
+
+.right-section img:first-child {
+    transform: translateY(-20px);
+}
+
+.right-section img:last-child {
+    transform: translateY(20px);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 18px;
+    font-weight: bold;
+}

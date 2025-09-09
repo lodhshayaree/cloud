@@ -1,0 +1,244 @@
+1 S3 instances
+ 
+Click create bucket
+ 
+Give Bucket name
+Scroll down and uncheck (block public access)
+ 
+Scroll down to default encryption
+Check on enable (keep everything as it is)
+then create bucket
+ 
+Click on the bucket created recently
+then click on upload on the corner
+ 
+ 
+Drag your folder
+scroll down and upload
+ 
+Then click on anyone file
+from the object view click the object URL
+ 
+ 
+Go to object page click on permission and scroll down to bucket policy
+Edit bucket policy
+ 
+Copy the ARN of the bucket
+{ 
+"Id": "Policy1", 
+"Version": "2012-10-17", 
+"Statement": [ 
+{ 
+"Sid": "Stmt1", 
+"Action": ["s3:GetObject"], 
+"Effect": "Allow", 
+"Resource":"replace-this-string-from-your-bucket-arn/*", 
+"Principal": "*" 
+} 
+] 
+}
+Copy this code on editor and then click save
+
+At first it will be private so when we click on the object url it will not open the web page 
+then after page editor code save we can make it public when we again click on that web page will show
+
+-------------------------------------------------------------------------------------------------------------------------------
+
+
+EC2
+
+2 Static website on EC2
+
+Go to EC2
+Click on instances
+click on launch instance
+give name
+select ubuntu
+ 
+
+For keypair 
+create new keypair
+Name it 
+Then .pem
+create
+Scroll down on network setting click on Allow HTTP traffic
+then click on launch instances
+Then after successful creation
+click on the id showing in the green bar
+ 
+Click on connect 
+Keep as it is then again click on connect
+
+on the black dashboard give command
+sudo apt update
+sudo apt install python3 -y
+echo “print(‘Hello World’)” > app.py
+python3 app.py
+
+--------------------------------------------------------------------------------------------------------------------------
+
+3  EC2 Setup and MySQL Database Management, including Database with Triggers and Stored Procedures
+
+Create instances same as before without key pair
+only the commands are different
+
+sudo apt update
+sudo apt install mysql-server
+sudo systemctl status mysql
+sudo mysql
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'place-your-password-here';
+FLUSH PRIVILEGES
+CREATE DATABASE mysql_aws;
+USE mysql_aws;
+CREATE TABLE table1 (id INT, name VARCHAR(45));
+INSERT INTO table1 VALUES(1, ‘SCOPE'), (2, ‘SCORE'), (3, ‘SENSE'), (4, ‘SMEC’);
+SELECT * FROM table1;
+
+-----------------------------------------------------------------------------------------------
+
+4 Elastic Beanstalk
+
+Create Application
+On configure environment dashboard give Application name
+ 
+Choose platform – python with exact version of your system
+Then click on upload your code
+set version 
+Local file- choose file
+Then Next
+Then configure service access
+ 
+Create role for service and EC2 instance (if not available)
+Click on next-next-next- create role
+then return to og page and refresh for selecting roles
+ 
+Then click next – skip to review – create
+
+------------------------------------------------------------------------------------------------------
+5 lambda function
+
+S3 Lambda
+Select S3- create Bucket- give bucket name
+in permission - scroll Object ownership – keep default
+ 
+ 
+Keep everything as it is then create bucket
+ 
+Then click on your bucket – object
+keep it as it is
+open aws on another tab – select lambda
+ 
+Go to Function/ create a function
+ 
+Name the function
+Runtime – python 3.13
+Scroll down – change default execution role
+create new role from AWS policy
+give role name
+on policy template- select Amazon s3 object read only permission
+ 
+Create function
+ 
+Scroll down to python editor page
+Copy paste the code
+
+import json
+import urllib.parse
+import boto3
+print('Loading function')
+s3 = boto3.client('s3')
+def lambda_handler(event, context):
+    bucket = event['Records'][0]['s3']['bucket']['name']
+    key = urllib.parse.unquote_plus(event['Records'][0]['s3']['object']['key'],
+    encoding='utf-8')
+    try:
+        response = s3.get_object(Bucket=bucket, Key=key)
+        print("CONTENT TYPE: " + response['ContentType'])
+        return response['ContentType']
+    except Exception as e:
+        print(e)
+        print('Error getting object {} from bucket {}. Make sure they exist and your
+bucket is in the same region as this function.'.format(key, bucket))
+    raise e
+
+then click on deploy
+
+then scroll up – click add triger (on left side)
+search S3
+ 
+
+In the bucket – select your created bucket
+Event type – All object create events
+Scroll down – Tick on check box – Add
+ 
+Go to S3 tab again
+Bucket – properties
+ 
+Scroll down to event notification
+Click on available event
+ 
+Then come back to lambda tab – permission 
+Scroll down – resource based policy statement
+ 
+Click on the ID - no need to do anything just close
+ 
+Again go to S3
+Object – upload – Html file – click upload
+  
+Now back to function – scroll up – click on Id - monitor / view cloudWatch logs
+ 
+/ view cloudWatch logs – scroll down – log streams – click on any ID
+
+----------------------------------------------------------------------------------------------
+
+6 EC2 Auto Scaling 
+EC2 – Left nav panel – Launch Templates
+Create Launch Templates – enter name and version
+	Template version description: Enter Test launch template for an Auto Scaling group 
+	 
+	Auto scalling guidance – select the checkbox
+	launch template  - application – Quick start -- Amazon Linux 
+	 
+	Instance type – t3.micro 
+	create key pair
+	network – advance network – click add network interface-- scroll down – enable
+	then keep everything on default or change ur own way – launch template
+	 
+	scroll down  -- view launch – click on id
+anyone action menu – create auto scalling group
+	give auto scalling group name – scroll down – next
+	on vpc tab – keep as default, 
+	skip to review – scroll down – create auto scalling
+	now go to left panel – dashboard – instances (running) – choose it – see everything is ok
+  
+	-------------------------------------------------------------------------------------------
+    Migrate EC2 Instance to Another Region 
+Direct migration is not allowed. Use AMI + Snapshots. 
+Step 1: Create an AMI 
+
+ 
+ Go to EC2 > Instances > Select instance > Actions > Image > Create Image 
+Name it and create. 
+Step 2: Copy AMI to Another Region (e.g., Mumbai) 
+
+ 
+ Go to EC2 > AMIs > Select AMI > Actions > Copy AMI 
+Choose destination region and copy. 
+Step 3: Launch Instance in New Region 
+
+ 
+ Switch to new region (top-right corner). 
+Go to AMIs, find the copied AMI, launch a new instance.
+	 
+	
+
+
+	
+
+
+
+
+
+
+
+
